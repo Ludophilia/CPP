@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:45:27 by jegerman          #+#    #+#             */
-/*   Updated: 2026/11/20 00:26:59 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/11/28 01:34:12 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ using std::ostream;
 using std::cout;
 using std::cerr;
 using std::endl;
+
+class Form;
 
 // Tip: structs are public by default, while classes are private.
 class Bureaucrat
@@ -53,6 +55,8 @@ class Bureaucrat
 
 	void			promote() throw(GradeTooHighException);
 	void			demote() throw(GradeTooLowException);
+
+	void			signForm(const Form &form) const;
 
 	private:
 
