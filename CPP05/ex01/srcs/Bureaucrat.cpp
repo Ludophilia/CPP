@@ -6,11 +6,12 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 22:48:10 by jegerman          #+#    #+#             */
-/*   Updated: 2026/11/20 00:44:51 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/02 01:23:55 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 const char *Bureaucrat::GradeTooHighException::what() const throw()
 {
@@ -23,11 +24,13 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 }
 
 Bureaucrat::Bureaucrat()
-	: _name("unknown"), _grade(150) {}
+	: _name("unknown"), 
+	_grade(150) {}
 
 Bureaucrat::Bureaucrat(const string &name, unsigned grade)
 	throw(GradeTooHighException, GradeTooLowException)
-	: _name(name), _grade(grade)
+	: _name(name),
+	_grade(grade)
 {
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
@@ -36,7 +39,8 @@ Bureaucrat::Bureaucrat(const string &name, unsigned grade)
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat &src)
-	: _name(src._name), _grade(src._grade) {}
+	: _name(src._name),
+	_grade(src._grade) {}
 
 Bureaucrat::~Bureaucrat() {}
 
@@ -69,6 +73,19 @@ void		Bureaucrat::demote() throw(GradeTooLowException)
 	if (_grade + 1 > 150)
 		throw Bureaucrat::GradeTooLowException();
 	_grade++;
+}
+
+void		Bureaucrat::signForm(const Form &form) const
+{
+	try
+	{
+		form.beSigned(*this);
+	}
+	catch (const Form::GradeTooLowException &e)
+	{
+		cerr << e.what() << endl;
+	}
+	
 }
 
 ostream		&operator<<(ostream &lhs, const Bureaucrat &rhs)

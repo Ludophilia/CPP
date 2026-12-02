@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/11/28 01:24:02 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/02 00:24:45 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class Form
 {
 	public:
 
-	// A bit strange to reimplement it but anyway
 	struct GradeTooHighException: exception
 	{
 		const char *what() const throw();
@@ -44,15 +43,16 @@ class Form
 		throw(GradeTooHighException, GradeTooLowException);
 	Form(const Form &src);
 	~Form();
-	
-	Form &operator=(const Form &rhs);
+
+	Form				&operator=(const Form &rhs);
 
 	const string		&getName() const;
 	bool				getSignedStatus() const;
 	const unsigned		getRequiredGradeToSign() const;
 	const unsigned		getRequiredGradeToExec() const;
 
-	void				beSigned(const Bureaucrat &bureaucrat) throw(GradeTooLowException);
+	void				beSigned(const Bureaucrat &bc) 
+						throw(GradeTooLowException);
 
 	private:
 
