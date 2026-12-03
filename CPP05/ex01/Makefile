@@ -6,11 +6,11 @@
 #    By: jegerman <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/27 16:55:45 by jegerman          #+#    #+#              #
-#    Updated: 2026/11/19 23:36:08 by jegerman         ###   ########.fr        #
+#    Updated: 2026/12/03 23:00:13 by jegerman         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME := bureau
+NAME := form
 
 CXX := c++
 CXXFLAGS := -Wall -Wextra -Werror -std=c++98
@@ -22,6 +22,7 @@ CXXFLAGS += -I$(INCL_DIR)
 
 SRCS := $(SRCS_DIR)/main.cpp
 SRCS += $(SRCS_DIR)/Bureaucrat.cpp
+SRCS += $(SRCS_DIR)/Form.cpp
 
 OBJS := $(SRCS:.cpp=.o)
 

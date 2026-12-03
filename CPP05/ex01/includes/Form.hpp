@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/02 00:24:45 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:59:22 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ class Form
 
 	const string		&getName() const;
 	bool				getSignedStatus() const;
-	const unsigned		getRequiredGradeToSign() const;
-	const unsigned		getRequiredGradeToExec() const;
+	unsigned			getRequiredGradeToSign() const;
+	unsigned			getRequiredGradeToExec() const;
 
 	void				beSigned(const Bureaucrat &bc) 
 						throw(GradeTooLowException);

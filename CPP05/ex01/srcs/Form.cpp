@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:45:36 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/02 01:06:04 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:41:09 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 const char	*Form::GradeTooHighException::what() const throw()
 {
-	return ("The grade is too high!"); // Descriptive enough?
+	return ("grade is too high!");
 }
 
 const char	*Form::GradeTooLowException::what() const throw()
 {
-	return ("The grade is too low!");
+	return ("grade is too low!");
 }
 
 Form::Form()
@@ -66,12 +66,12 @@ bool	Form::getSignedStatus() const
 	return (_signed);
 }
 
-const unsigned		Form::getRequiredGradeToSign() const
+unsigned		Form::getRequiredGradeToSign() const
 {
 	return (_requiredGradeToSign);
 }
 
-const unsigned		Form::getRequiredGradeToExec() const
+unsigned		Form::getRequiredGradeToExec() const
 {
 	return (_requredGradeToExec);
 }
@@ -83,11 +83,10 @@ void	Form::beSigned(const Bureaucrat &bc) throw(GradeTooLowException)
 	_signed = true;
 }
 
-
 ostream		&operator<<(ostream &rhs, const Form &lhs)
 {
-	return (rhs << "name: " << lhs.getName() << "; "
-				<< "signed: " << lhs.getSignedStatus()  << "; "
-				<< "grade to sign: " << lhs.getRequiredGradeToSign()  << "; "
-				<< "grade to exec: " << lhs.getRequiredGradeToExec()  << "; ");
+	return (rhs << "name: " << lhs.getName() << ", "
+				<< "signed: " << lhs.getSignedStatus() << ", "
+				<< "grade to sign: " << lhs.getRequiredGradeToSign() << ", "
+				<< "grade to exec: " << lhs.getRequiredGradeToExec());
 }

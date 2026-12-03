@@ -6,11 +6,11 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 22:48:10 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/02 01:23:55 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:45:02 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Bureaucrat.hpp"
+#include "../includes/Bureaucrat.hpp"
 #include "Form.hpp"
 
 const char *Bureaucrat::GradeTooHighException::what() const throw()
@@ -75,17 +75,19 @@ void		Bureaucrat::demote() throw(GradeTooLowException)
 	_grade++;
 }
 
-void		Bureaucrat::signForm(const Form &form) const
+void		Bureaucrat::signForm(Form &form) const
 {
 	try
 	{
 		form.beSigned(*this);
+		cout << "✅ " << _name << " signed " << form.getName() << "!"
+			 << endl;
 	}
 	catch (const Form::GradeTooLowException &e)
 	{
-		cerr << e.what() << endl;
+		cerr << "❌ " << _name << " couldn't sign " << form.getName()
+			 << " because bureaucrat's " << e.what() << endl;
 	}
-	
 }
 
 ostream		&operator<<(ostream &lhs, const Bureaucrat &rhs)

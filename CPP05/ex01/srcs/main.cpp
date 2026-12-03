@@ -6,17 +6,68 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/11/20 00:44:32 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:47:36 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Bureaucrat.hpp"
+#include "../includes/Bureaucrat.hpp"
+#include "Form.hpp"
 
-void	testGradeTooHighException()
+void	testTooLowGradeExecFormConstructor()
 {
 	try
 	{
-		Bureaucrat	koumuin("Takejima", 0);
+		Form	laissezPasserA38("A38", 1, 152);
+	}
+	catch (const Form::GradeTooLowException &e)
+	{
+		cerr << "Error: " << e.what() << endl;
+	}
+}
+
+void	testTooHighGradeExecFormConstructor()
+{
+	try
+	{
+		Form	laissezPasserA38("A38", 1, 0);
+	}
+	catch (const Form::GradeTooHighException &e)
+	{
+		cerr << "Error: " << e.what() << endl;
+	}
+}
+
+void	testTooLowGradeSignFormConstructor()
+{
+	try
+	{
+		Form	laissezPasserA38("A38", 152, 1);
+	}
+	catch (const Form::GradeTooLowException &e)
+	{
+		cerr << "Error: " << e.what() << endl;
+	}
+}
+
+void	testTooHighGradeSignFormConstructor()
+{
+	try
+	{
+		Form	laissezPasserA38("A38", 0, 1);
+	}
+	catch (const Form::GradeTooHighException &e)
+	{
+		cerr << "Error: " << e.what() << endl;
+	}
+}
+
+void	testFormOstreamOverloadOperator()
+{
+	try
+	{
+		Form	laissezPasserA38("A38", 5, 10);
+
+		cout << laissezPasserA38 << endl;
 	}
 	catch (const exception &e)
 	{
@@ -24,69 +75,46 @@ void	testGradeTooHighException()
 	}
 }
 
-void	testGradeTooLowException()
+void	testInvalidFormSignature()
 {
 	try
 	{
-		Bureaucrat	fonctionnaire("Truchot", 151);
+		Form		laissezPasserA38("A38", 5, 10);
+		Bureaucrat	hautfonctionnaire("Levasseur", 6);
+
+		hautfonctionnaire.signForm(laissezPasserA38);
+		cout << laissezPasserA38 << endl;
 	}
 	catch (const exception &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << e.what() << endl;
 	}
 }
 
-void	testInvalidDemotion()
+void	testvalidFormSignature()
 {
 	try
 	{
-		Bureaucrat	koumuin("Takejima", 150);
+		Form		laissezPasserA38("A38", 5, 10);
+		Bureaucrat	president("MacronZX", 1);
 
-		koumuin.demote();
+		president.signForm(laissezPasserA38);
+		cout << laissezPasserA38 << endl;
 	}
 	catch (const exception &e)
 	{
-		cerr << "Error: " << e.what() << endl;
-	}
-}
-
-void	testInvalidPromotion()
-{
-	try
-	{
-		Bureaucrat	fonctionnaire("Truchot", 1);
-
-		fonctionnaire.promote();
-	}
-	catch (const exception &e)
-	{
-		cerr << "Error: " << e.what() << endl;
-	}
-}
-
-void	testOstreamOverload()
-{
-	try
-	{
-		Bureaucrat	publicServant("Raynolds", 7),
-					fonctionnaire("Levasseur", 11),
-					koumuin("Kojima", 5);
-
-		cout << publicServant << '\n'
-			 << fonctionnaire << '\n'
-			 << koumuin << endl;
-	}
-	catch (const exception &e)
-	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << e.what() << endl;
 	}
 }
 
 int	main()
 {
-	testGradeTooHighException();
-	testGradeTooLowException();
-	testInvalidDemotion();
-	testInvalidPromotion();
-	testOstreamOverload();
+	testTooLowGradeExecFormConstructor();
+	testTooHighGradeExecFormConstructor();
+	testTooLowGradeSignFormConstructor();
+	testTooHighGradeSignFormConstructor();
+
+	testFormOstreamOverloadOperator();
+	testInvalidFormSignature();
+	testvalidFormSignature();
 }
