@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 22:48:10 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/03 23:45:02 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:22:50 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ const char *Bureaucrat::GradeTooLowException::what() const throw()
 }
 
 Bureaucrat::Bureaucrat()
-	: _name("unknown"), 
+	: _name("unknown"),
 	_grade(150) {}
 
 Bureaucrat::Bureaucrat(const string &name, unsigned grade)

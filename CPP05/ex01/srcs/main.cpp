@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/03 23:47:36 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:19:00 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	testTooLowGradeExecFormConstructor()
 	}
 	catch (const Form::GradeTooLowException &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << "❌ Error: " << e.what() << endl;
 	}
 }
 
@@ -33,7 +33,7 @@ void	testTooHighGradeExecFormConstructor()
 	}
 	catch (const Form::GradeTooHighException &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << "❌ Error: " << e.what() << endl;
 	}
 }
 
@@ -45,7 +45,7 @@ void	testTooLowGradeSignFormConstructor()
 	}
 	catch (const Form::GradeTooLowException &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << "❌ Error: " << e.what() << endl;
 	}
 }
 
@@ -57,7 +57,7 @@ void	testTooHighGradeSignFormConstructor()
 	}
 	catch (const Form::GradeTooHighException &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << "❌ Error: " << e.what() << endl;
 	}
 }
 
@@ -71,7 +71,7 @@ void	testFormOstreamOverloadOperator()
 	}
 	catch (const exception &e)
 	{
-		cerr << "Error: " << e.what() << endl;
+		cerr << "❌ Error: " << e.what() << endl;
 	}
 }
 
@@ -80,9 +80,9 @@ void	testInvalidFormSignature()
 	try
 	{
 		Form		laissezPasserA38("A38", 5, 10);
-		Bureaucrat	hautfonctionnaire("Levasseur", 6);
+		Bureaucrat	hautFonctionnaire("Levasseur", 6);
 
-		hautfonctionnaire.signForm(laissezPasserA38);
+		hautFonctionnaire.signForm(laissezPasserA38);
 		cout << laissezPasserA38 << endl;
 	}
 	catch (const exception &e)
@@ -96,7 +96,7 @@ void	testvalidFormSignature()
 	try
 	{
 		Form		laissezPasserA38("A38", 5, 10);
-		Bureaucrat	president("MacronZX", 1);
+		Bureaucrat	president("MacronZX", 1); // Not even his final form
 
 		president.signForm(laissezPasserA38);
 		cout << laissezPasserA38 << endl;
