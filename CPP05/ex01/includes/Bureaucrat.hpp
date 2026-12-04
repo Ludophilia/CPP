@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:45:27 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/03 21:30:33 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/04 23:05:17 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ using std::endl;
 
 class Form;
 
-// Tip: structs are public by default, while classes are private.
 class Bureaucrat
 {
 	public:
