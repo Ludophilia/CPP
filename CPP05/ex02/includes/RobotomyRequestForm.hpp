@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/04 23:41:26 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:58:02 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,16 @@
 
 # include "AForm.hpp"
 
-class RobotomyRequestForm: public AForm
-{
-	RobotomyRequestForm();
-	RobotomyRequestForm(const string &target);
-	RobotomyRequestForm(const RobotomyRequestForm &src);
-	~RobotomyRequestForm();
+// class RobotomyRequestForm: public AForm
+// {
+// 	public:
 
-	RobotomyRequestForm	&operator=(const RobotomyRequestForm &rhs);
-};
+// 	RobotomyRequestForm();
+// 	RobotomyRequestForm(const string &target);
+// 	RobotomyRequestForm(const RobotomyRequestForm &src);
+// 	~RobotomyRequestForm();
+
+// 	RobotomyRequestForm	&operator=(const RobotomyRequestForm &rhs);
+// };
 
 #endif
