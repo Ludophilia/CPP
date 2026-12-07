@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:49:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 23:01:57 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:35:53 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ class ShrubberyCreationForm: public AForm
 {
 	public:
 
-	static const char	*AsciiXmasTree0, *AsciiXmasTree1;
-	static const int	ShrubberyFormGradeSign, ShrubberyFormGradeExec;
+	static const char	*SFDefaultName, *SFAsciiXmasTree0, *SFAsciiXmasTree42;
+	static const int	SFGradeSign, SFGradeExec;
 
 	struct FileError: exception
 	{

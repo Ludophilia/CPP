@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:49:21 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 23:03:29 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:36:15 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,16 @@ const char	*ShrubberyCreationForm::FileError::what() const throw()
 	return ("Something went wrong with the file.");
 }
 
-const char 	*ShrubberyCreationForm::AsciiXmasTree0 =
+const char	*ShrubberyCreationForm::SFDefaultName =
+	"shrubbery form";
+
+const int	ShrubberyCreationForm::SFGradeSign =
+	145;
+
+const int	ShrubberyCreationForm::SFGradeExec =
+	137;
+	
+const char 	*ShrubberyCreationForm::SFAsciiXmasTree0 =
 	"                ,                   \n"
 	"               / \\                 \n"
 	"             .'   '.                \n"
@@ -37,7 +46,7 @@ const char 	*ShrubberyCreationForm::AsciiXmasTree0 =
 	"              |||||                 \n"
 	"              |||||                   ";
 
-const char 	*ShrubberyCreationForm::AsciiXmasTree1 =
+const char 	*ShrubberyCreationForm::SFAsciiXmasTree42 =
 	"               >*<                  \n"
 	"                $                   \n"
 	"              .4$2.                 \n"
@@ -54,12 +63,10 @@ const char 	*ShrubberyCreationForm::AsciiXmasTree1 =
 	"               $$$                  \n"
 	"               @@@                  \n"
 	"               $$$                    ";
-
-const int	ShrubberyCreationForm::ShrubberyFormGradeSign = 145,
-			ShrubberyCreationForm::ShrubberyFormGradeExec = 137;
-
-ShrubberyCreationForm::ShrubberyCreationForm() throw(FileError)
-	: AForm("shrubbery form", ShrubberyFormGradeSign, ShrubberyFormGradeExec),
+			
+ShrubberyCreationForm::ShrubberyCreationForm()
+	throw(FileError)
+	: AForm(SFDefaultName, SFGradeSign, SFGradeExec),
 	_target("default")
 {
 	_createShrubberyForm();
@@ -67,7 +74,7 @@ ShrubberyCreationForm::ShrubberyCreationForm() throw(FileError)
 
 ShrubberyCreationForm::ShrubberyCreationForm(const string &target)
 	throw(FileError)
-	: AForm("shrubbery form", ShrubberyFormGradeSign, ShrubberyFormGradeExec),
+	: AForm(SFDefaultName, SFGradeSign, SFGradeExec),
 	_target(target)
 {
 	_createShrubberyForm();
@@ -75,7 +82,8 @@ ShrubberyCreationForm::ShrubberyCreationForm(const string &target)
 
 ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &src)
 	throw(FileError)
-	: AForm(src), _target(src._target)
+	: AForm(src),
+	_target(src._target)
 {
 	_createShrubberyForm();
 }
@@ -87,8 +95,8 @@ void	ShrubberyCreationForm::_createShrubberyForm() const throw(FileError)
 
 	if (!file)
 		throw FileError();
-	file << AsciiXmasTree1 << '\n'
-		 << AsciiXmasTree0 << endl;
+	file << SFAsciiXmasTree42 << '\n'
+		 << SFAsciiXmasTree0 << endl;
 	// file.close(); // RAII. Closes automatically.	
 }
 
