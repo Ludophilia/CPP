@@ -6,20 +6,27 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 23:05:38 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:41:41 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 // #include "../includes/Bureaucrat.hpp"
 // #include "AForm.hpp"
 #include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
 
 int	main()
 {
 	// cout << "Ca marche" << endl;
-	ShrubberyCreationForm	form("home");
+	// ShrubberyCreationForm	sForm("home");
+	RobotomyRequestForm			rForm("Robsaka");
 
-	cout << form << endl;
+	// cout << form << endl;
+
+	// long randMax = RAND_MAX;
+	
+	// randMax += 1;
+	// cout << randMax % 2 << endl;
 }
 
 // void	testTooLowGradeExecFormConstructor()

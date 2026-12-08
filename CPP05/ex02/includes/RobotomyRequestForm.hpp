@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 18:58:02 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:45:04 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,39 @@
 # define ROBOTOMYREQUESTFORM_HPP
 
 # include <string>
-// # include <exception>
 # include <iostream>
+# include <cstdlib>
+# include <ctime>
 
 # include "AForm.hpp"
 
-// class RobotomyRequestForm: public AForm
-// {
-// 	public:
+using std::cout;
+using std::endl;
 
-// 	RobotomyRequestForm();
-// 	RobotomyRequestForm(const string &target);
-// 	RobotomyRequestForm(const RobotomyRequestForm &src);
-// 	~RobotomyRequestForm();
+using std::time;
+using std::srand;
+using std::rand;
 
-// 	RobotomyRequestForm	&operator=(const RobotomyRequestForm &rhs);
-// };
+class RobotomyRequestForm: public AForm
+{
+	public:
+
+	static const char	*RFDefaultName;
+	static const int	RFGradeSign, RFGradeExec;
+
+	RobotomyRequestForm();
+	RobotomyRequestForm(const string &target);
+	RobotomyRequestForm(const RobotomyRequestForm &src);
+	~RobotomyRequestForm();
+
+	RobotomyRequestForm	&operator=(const RobotomyRequestForm &rhs);
+
+	private:
+
+	string	_target;
+
+	void	_createRobotomyForm() const;
+
+};
 
 #endif

@@ -6,7 +6,7 @@
 #    By: jegerman <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/27 16:55:45 by jegerman          #+#    #+#              #
-#    Updated: 2026/12/05 23:04:18 by jegerman         ###   ########.fr        #
+#    Updated: 2026/12/08 23:42:12 by jegerman         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,9 +24,9 @@ SRCS := $(SRCS_DIR)/main.cpp
 SRCS += $(SRCS_DIR)/Bureaucrat.cpp
 SRCS += $(SRCS_DIR)/AForm.cpp
 SRCS += $(SRCS_DIR)/ShrubberyCreationForm.cpp
-
-SRCS += $(SRCS_DIR)/PresidentialPardonForm.cpp
 SRCS += $(SRCS_DIR)/RobotomyRequestForm.cpp
+
+# SRCS += $(SRCS_DIR)/PresidentialPardonForm.cpp
 
 OBJS := $(SRCS:.cpp=.o)
 
