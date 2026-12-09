@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:47:19 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 18:57:18 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:22:24 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,32 @@
 # define PRESIDENTIALPARDONFORM_HPP
 
 # include <string>
-// # include <exception>
 # include <iostream>
 
 # include "AForm.hpp"
 
-// class PresidentialPardonForm: public AForm
-// {
+using std::cout;
+using std::endl;
 
-// 	public: 
-// 	PresidentialPardonForm();
-// 	PresidentialPardonForm(const string &target);
-// 	PresidentialPardonForm(const PresidentialPardonForm &src);
-// 	~PresidentialPardonForm();
+class PresidentialPardonForm: public AForm
+{
+	public: 
 
-// 	PresidentialPardonForm	&operator=(const PresidentialPardonForm &rhs);
-// };
+	static const int	PFGradeSign, PFGradeExec;
+	static const char	*PFDefaultName;
+
+	PresidentialPardonForm();
+	PresidentialPardonForm(const string &target);
+	PresidentialPardonForm(const PresidentialPardonForm &src);
+	~PresidentialPardonForm();
+
+	PresidentialPardonForm	&operator=(const PresidentialPardonForm &rhs);
+
+	private:
+
+	string	_target;
+
+	void	_createPresidentialForm() const;
+};
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/08 23:41:41 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:29:56 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,13 @@
 // #include "AForm.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int	main()
 {
-	// cout << "Ca marche" << endl;
 	// ShrubberyCreationForm	sForm("home");
-	RobotomyRequestForm			rForm("Robsaka");
+	// RobotomyRequestForm			rForm("Robsaka");
+	PresidentialPardonForm		pForm("He");
 
 	// cout << form << endl;
 
@@ -28,15 +29,3 @@ int	main()
 	// randMax += 1;
 	// cout << randMax % 2 << endl;
 }
-
-// void	testTooLowGradeExecFormConstructor()
-// {
-// 	try
-// 	{
-// 		Form	laissezPasserA38("A38", 1, 152);
-// 	}
-// 	catch (const Form::GradeTooLowException &e)
-// 	{
-// 		cerr << "❌ Error: " << e.what() << endl;
-// 	}
-// }

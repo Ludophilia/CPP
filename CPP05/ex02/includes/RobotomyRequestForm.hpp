@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 14:40:45 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:37:41 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ class RobotomyRequestForm: public AForm
 	string	_target;
 
 	void	_createRobotomyForm() const;
-
 };
 
 #endif
