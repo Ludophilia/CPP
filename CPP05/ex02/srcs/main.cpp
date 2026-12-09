@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:24:22 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:54:39 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,5 @@ int	main()
 	RobotomyRequestForm			rForm("Robsaka");
 	PresidentialPardonForm		pForm("He");
 
-	sForm._executeFormAction();
-	rForm._executeFormAction();
-	pForm._executeFormAction();
+	// 10/12 - More to come. At last...
 }

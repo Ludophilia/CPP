@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:45:27 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/04 23:22:15 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:53:14 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,7 @@ class Bureaucrat
 	void			demote() throw(GradeTooLowException);
 
 	void			signForm(AForm &form) const;
-	void			executeForm(const AForm &form)
-					throw(GradeTooLowException); // NEW. May be inaccurate.
+	void			executeForm(const AForm &form) const;
 
 	private:
 

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 22:43:33 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:41:32 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ class AForm
 
 	void				beSigned(const Bureaucrat &bc) 
 						throw(GradeTooLowException);
-
 	void				execute(const Bureaucrat &executor) const
 						throw(GradeTooLowException);
 

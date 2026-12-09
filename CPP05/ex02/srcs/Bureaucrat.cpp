@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 22:48:10 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/04 23:55:15 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:53:17 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,20 @@ void		Bureaucrat::signForm(AForm &form) const
 	catch (const AForm::GradeTooLowException &e)
 	{
 		cerr << "❌ " << _name << " couldn't sign " << form.getName()
+			 << " because bureaucrat's " << e.what() << endl;
+	}
+}
+
+void		Bureaucrat::executeForm(const AForm &form) const
+{
+	try
+	{
+		form.execute(*this);
+		cout << "✅ " << _name << " executed " << form.getName() << endl;
+	}
+	catch (const AForm::GradeTooLowException &e)
+	{
+		cerr << "❌ " << _name << " couldn't execute " << form.getName()
 			 << " because bureaucrat's " << e.what() << endl;
 	}
 }
