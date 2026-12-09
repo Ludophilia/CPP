@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/08 23:45:04 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:40:45 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ class RobotomyRequestForm: public AForm
 {
 	public:
 
-	static const char	*RFDefaultName;
+	static const char	*RFDefaultName, *RFDrillingNoises;
 	static const int	RFGradeSign, RFGradeExec;
 
 	RobotomyRequestForm();
