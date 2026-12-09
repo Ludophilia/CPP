@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:49:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/07 22:35:53 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:31:26 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,15 @@
 # define SHRUBBERYCREATIONFORM_HPP
 
 # include <string>
-# include <exception>
 # include <fstream>
+# include <iostream>
 
 # include "AForm.hpp"
 
 using std::string;
 using std::ofstream;
+using std::cerr;
+using std::endl;
 
 class ShrubberyCreationForm: public AForm
 {
@@ -30,14 +32,9 @@ class ShrubberyCreationForm: public AForm
 	static const char	*SFDefaultName, *SFAsciiXmasTree0, *SFAsciiXmasTree42;
 	static const int	SFGradeSign, SFGradeExec;
 
-	struct FileError: exception
-	{
-		const char	*what() const throw();
-	};
-	
-	ShrubberyCreationForm() throw(FileError);
-	ShrubberyCreationForm(const string &target) throw(FileError);
-	ShrubberyCreationForm(const ShrubberyCreationForm &src) throw(FileError);
+	ShrubberyCreationForm();
+	ShrubberyCreationForm(const string &target);
+	ShrubberyCreationForm(const ShrubberyCreationForm &src);
 	~ShrubberyCreationForm();
 
 	ShrubberyCreationForm	&operator=(const ShrubberyCreationForm &rhs);
@@ -46,7 +43,7 @@ class ShrubberyCreationForm: public AForm
 
 	string	_target;
 
-	void	_createShrubberyForm() const throw(FileError);
+	virtual void	_executeFormAction() const;
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:45:36 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 21:43:35 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:24:12 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,14 @@ const char	*AForm::GradeTooLowException::what() const throw()
 
 AForm::AForm()
 	: _name("unknown"), 
-	_signed(false),
+	_isSigned(false),
 	_requiredGradeToSign(150),
 	_requredGradeToExec(150) {}
 
 AForm::AForm(const string &name, unsigned gradeSign, unsigned gradeExec)
 	throw(GradeTooHighException, GradeTooLowException)
 	:_name(name),
-	_signed(false),
+	_isSigned(false),
 	_requiredGradeToSign(gradeSign),
 	_requredGradeToExec(gradeExec)
 {
@@ -43,7 +43,7 @@ AForm::AForm(const string &name, unsigned gradeSign, unsigned gradeExec)
 
 AForm::AForm(const AForm &src)
 	: _name(src._name),
-	_signed(src._signed),
+	_isSigned(src._isSigned),
 	_requiredGradeToSign(src._requiredGradeToSign),
 	_requredGradeToExec(src._requredGradeToExec) {}
 
@@ -52,7 +52,7 @@ AForm::~AForm() {}
 AForm	&AForm::operator=(const AForm &rhs)
 {
 	if (this != &rhs)
-		_signed = rhs._signed;
+		_isSigned = rhs._isSigned;
 	return (*this);
 }
 
@@ -63,7 +63,7 @@ const string	&AForm::getName() const
 
 bool	AForm::getSignedStatus() const
 {
-	return (_signed);
+	return (_isSigned);
 }
 
 unsigned		AForm::getRequiredGradeToSign() const
@@ -80,7 +80,16 @@ void	AForm::beSigned(const Bureaucrat &bc) throw(GradeTooLowException)
 {
 	if (bc.getGrade() > _requiredGradeToSign)
 		throw GradeTooLowException();
-	_signed = true;
+	_isSigned = true;
+}
+
+void	AForm::execute(const Bureaucrat &executor) const
+	throw(GradeTooLowException)
+{
+	if (_isSigned && executor.getGrade() <= _requredGradeToExec)
+		_executeFormAction();
+	else
+		throw GradeTooLowException();
 }
 
 ostream		&operator<<(ostream &rhs, const AForm &lhs)

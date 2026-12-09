@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/05 20:52:09 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:43:33 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ class AForm
 	AForm(const string &name, unsigned gradeSign, unsigned gradeExec)
 		throw(GradeTooHighException, GradeTooLowException);
 	AForm(const AForm &src);
-	virtual ~AForm() = 0;
+	virtual ~AForm();
 
 	AForm				&operator=(const AForm &rhs);
 
@@ -55,16 +55,21 @@ class AForm
 						throw(GradeTooLowException);
 
 	void				execute(const Bureaucrat &executor) const
-						throw(GradeTooLowException); // NEW. May be inaccurate.
+						throw(GradeTooLowException);
+
+	protected:
+
+	virtual void		_executeFormAction() const = 0;
 
 	private:
 
 	const string		_name;
-	bool				_signed;
+	bool				_isSigned;
 	const unsigned		_requiredGradeToSign;
 	const unsigned		_requredGradeToExec;
+
 };
 
-ostream	&operator<<(ostream &rhs, const AForm &lhs);
+ostream		&operator<<(ostream &rhs, const AForm &lhs);
 
 #endif

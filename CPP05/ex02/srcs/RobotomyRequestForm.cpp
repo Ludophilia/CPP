@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 15:23:54 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:12:40 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,24 +29,15 @@ const char	*RobotomyRequestForm::RFDrillingNoises =
 
 RobotomyRequestForm::RobotomyRequestForm():
 	AForm(RFDefaultName, RFGradeSign, RFGradeExec),
-	_target("default")
-{
-	_createRobotomyForm();
-}
+	_target("default") {}
 
 RobotomyRequestForm::RobotomyRequestForm(const string &target):
 	AForm(RFDefaultName, RFGradeSign, RFGradeExec),
-	_target(target)
-{
-	_createRobotomyForm();
-}
+	_target(target) {}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &src):
 	AForm(src),
-	_target(src._target)
-{
-	_createRobotomyForm();
-}
+	_target(src._target) {}
 
 RobotomyRequestForm::~RobotomyRequestForm() {}
 
@@ -58,11 +49,11 @@ RobotomyRequestForm	&RobotomyRequestForm::operator=(
 	return (*this);
 }
 
-void	RobotomyRequestForm::_createRobotomyForm() const
+void	RobotomyRequestForm::_executeFormAction() const
 {
 	srand(static_cast<unsigned int>(time(NULL)));
 	cout << RFDrillingNoises << endl;
-	if (rand() % 2 == 1)
+	if (rand() % 2)
 		cout << _target << " has been sucessfully robotomized." << endl;
 	else
 		cout << "Robotomy failed on " << _target << "." << endl;

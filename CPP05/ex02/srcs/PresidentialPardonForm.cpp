@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:43:32 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 16:27:27 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:09:37 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,25 +23,16 @@ const int	PresidentialPardonForm::PFGradeExec =
 
 PresidentialPardonForm::PresidentialPardonForm():
 	AForm(PFDefaultName, PFGradeSign, PFGradeExec),
-	_target("default")
-{
-	_createPresidentialForm();
-}
+	_target("default") {}
 
 PresidentialPardonForm::PresidentialPardonForm(const string &target):
 	AForm(PFDefaultName, PFGradeSign, PFGradeExec),
-	_target(target)
-{
-	_createPresidentialForm();
-}
+	_target(target) {}
 
 PresidentialPardonForm::PresidentialPardonForm(
 	const PresidentialPardonForm &src):
 	AForm(src),
-	_target(src._target)
-{
-	_createPresidentialForm();
-}
+	_target(src._target) {}
 
 PresidentialPardonForm::~PresidentialPardonForm() {}
 
@@ -53,7 +44,7 @@ PresidentialPardonForm	&PresidentialPardonForm::operator=(
 	return (*this);
 }
 
-void	PresidentialPardonForm::_createPresidentialForm() const
+void	PresidentialPardonForm::_executeFormAction() const
 {
 	cout << _target << " has been pardoned by Zaphod Beeblebrox." << endl;
 }
