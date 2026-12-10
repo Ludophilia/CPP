@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:45:36 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 22:24:12 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:22:41 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,11 @@ const char	*AForm::GradeTooHighException::what() const throw()
 const char	*AForm::GradeTooLowException::what() const throw()
 {
 	return ("grade is too low!");
+}
+
+const char	*AForm::FormNotSignedException::what() const throw()
+{
+	return ("form is not signed!");
 }
 
 AForm::AForm()
@@ -84,9 +89,11 @@ void	AForm::beSigned(const Bureaucrat &bc) throw(GradeTooLowException)
 }
 
 void	AForm::execute(const Bureaucrat &executor) const
-	throw(GradeTooLowException)
+	throw(FormNotSignedException, GradeTooLowException)
 {
-	if (_isSigned && executor.getGrade() <= _requredGradeToExec)
+	if (!_isSigned)
+		throw FormNotSignedException();
+	if (executor.getGrade() <= _requredGradeToExec)
 		_executeFormAction();
 	else
 		throw GradeTooLowException();

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 22:48:10 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:53:17 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:54:06 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,7 @@ void		Bureaucrat::signForm(AForm &form) const
 	try
 	{
 		form.beSigned(*this);
-		cout << "✅ " << _name << " signed " << form.getName() << "!"
-			 << endl;
+		cout << "✅ " << _name << " signed " << form.getName() << "!" << endl;
 	}
 	catch (const AForm::GradeTooLowException &e)
 	{
@@ -95,7 +94,12 @@ void		Bureaucrat::executeForm(const AForm &form) const
 	try
 	{
 		form.execute(*this);
-		cout << "✅ " << _name << " executed " << form.getName() << endl;
+		cout << "✅ " << _name << " executed " << form.getName() << "!" << endl;
+	}
+	catch (const AForm::FormNotSignedException &e)
+	{
+		cerr << "❌ " << _name << " couldn't execute " << form.getName()
+			 << " because the " << e.what() << endl;
 	}
 	catch (const AForm::GradeTooLowException &e)
 	{
@@ -107,5 +111,5 @@ void		Bureaucrat::executeForm(const AForm &form) const
 ostream		&operator<<(ostream &lhs, const Bureaucrat &rhs)
 {
 	return (lhs << rhs.getName() << ", bureaucrat grade " << rhs.getGrade()
-			    << ".");
+				<< ".");
 }

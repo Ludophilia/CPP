@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:12:40 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:52:01 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,7 @@ const int	RobotomyRequestForm::RFGradeExec =
 			45;
 
 const char	*RobotomyRequestForm::RFDrillingNoises =
-			"DRRRrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n"
-			"...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n"
-			"...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\n"
-			"...rrrrrrrrrrrAAAH !";
+			"⌛ Robotomy is on its way...";
 
 RobotomyRequestForm::RobotomyRequestForm():
 	AForm(RFDefaultName, RFGradeSign, RFGradeExec),
@@ -51,10 +48,13 @@ RobotomyRequestForm	&RobotomyRequestForm::operator=(
 
 void	RobotomyRequestForm::_executeFormAction() const
 {
-	srand(static_cast<unsigned int>(time(NULL)));
+	unsigned	currentTime = time(NULL);
+
+	srand(currentTime);
 	cout << RFDrillingNoises << endl;
 	if (rand() % 2)
-		cout << _target << " has been sucessfully robotomized." << endl;
+		cout << "✅ " << _target << " has been sucessfully robotomized." 
+		<< endl;
 	else
-		cout << "Robotomy failed on " << _target << "." << endl;
+		cout << "❌ Robotomy failed on " << _target << "." << endl;
 }

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:31:46 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:23:09 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 
 using std::cout;
 using std::endl;
-
 using std::time;
 using std::srand;
 using std::rand;

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:41:32 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:30:41 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <exception>
 # include <iostream>
 
-# include "Bureaucrat.hpp"
+# include "../includes/Bureaucrat.hpp"
 
 using std::string;
 using std::exception;
@@ -34,6 +34,11 @@ class AForm
 	};
 
 	struct GradeTooLowException: exception
+	{
+		const char	*what() const throw();
+	};
+
+	struct FormNotSignedException: exception
 	{
 		const char	*what() const throw();
 	};
@@ -54,7 +59,7 @@ class AForm
 	void				beSigned(const Bureaucrat &bc) 
 						throw(GradeTooLowException);
 	void				execute(const Bureaucrat &executor) const
-						throw(GradeTooLowException);
+						throw(FormNotSignedException, GradeTooLowException);
 
 	protected:
 

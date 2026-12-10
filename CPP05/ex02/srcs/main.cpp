@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:54:39 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:55:03 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,36 @@
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
 
+void	testShrubberyFormLifecycle()
+{
+	ShrubberyCreationForm		shrubberyForm("garden");
+	Bureaucrat					chiefGardener("Chief Gardener", 127);
+	Bureaucrat					gardener("Gardener", 146);
+
+	gardener.signForm(shrubberyForm);
+	chiefGardener.executeForm(shrubberyForm);
+	chiefGardener.signForm(shrubberyForm);
+	chiefGardener.executeForm(shrubberyForm);
+	gardener.executeForm(shrubberyForm);
+}
+
+void	testRobotomyFormLifecycle()
+{
+	RobotomyRequestForm			robotomyForm("Robsaka");
+	Bureaucrat					surgeon("Surgeon", 45);
+	Bureaucrat					juniorSurgeon("Junior Surgeon", 72);
+
+	juniorSurgeon.executeForm(robotomyForm);
+	surgeon.executeForm(robotomyForm);
+	juniorSurgeon.signForm(robotomyForm);
+	surgeon.signForm(robotomyForm);
+	juniorSurgeon.executeForm(robotomyForm);
+	surgeon.executeForm(robotomyForm);
+}
+
 int	main()
 {
-	ShrubberyCreationForm		sForm("home");
-	RobotomyRequestForm			rForm("Robsaka");
-	PresidentialPardonForm		pForm("He");
-
-	// 10/12 - More to come. At last...
+	testShrubberyFormLifecycle();
+	cout << endl;
+	testRobotomyFormLifecycle();
 }

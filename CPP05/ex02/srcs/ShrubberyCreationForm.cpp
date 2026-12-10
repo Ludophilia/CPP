@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:49:21 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/09 23:07:57 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:07:08 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,12 +83,10 @@ ShrubberyCreationForm	&ShrubberyCreationForm::operator=(
 
 void	ShrubberyCreationForm::_executeFormAction() const
 {
-	string			fileName(_target + "_shrubbery");
-	ofstream		file(fileName.c_str());
+	ofstream	file((_target + "_shrubbery").c_str());
 
 	if (!file)
 		cerr << "Something went wrong while creating the file." << endl;
 	else
 		file << SFAsciiXmasTree42 << '\n' << SFAsciiXmasTree0 << endl;
-	// file.close(); // RAII. Closes automatically.	
 }
