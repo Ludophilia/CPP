@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/10 23:55:03 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:27:57 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,24 @@ void	testRobotomyFormLifecycle()
 	surgeon.executeForm(robotomyForm);
 }
 
+void	testPresidentialPardonFormLifecycle()
+{
+	PresidentialPardonForm		pardonForm("target"); // I don't know sh*t about the
+	Bureaucrat					minister("minister", 6); // hitchhiker's guide to the galaxy...
+	Bureaucrat					president("Zaphod Beeblebrox", 1);
+
+	minister.executeForm(pardonForm);
+	president.executeForm(pardonForm);
+	minister.signForm(pardonForm);
+	minister.executeForm(pardonForm);
+	president.executeForm(pardonForm);
+}
+
 int	main()
 {
 	testShrubberyFormLifecycle();
 	cout << endl;
 	testRobotomyFormLifecycle();
+	cout << endl;
+	testPresidentialPardonFormLifecycle();
 }

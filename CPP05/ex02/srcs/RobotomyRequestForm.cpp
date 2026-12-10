@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/10 23:52:01 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:59:38 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ const int	RobotomyRequestForm::RFGradeExec =
 			45;
 
 const char	*RobotomyRequestForm::RFDrillingNoises =
-			"⌛ Robotomy is on its way...";
+			"⌛ Robotomy in progress...";
 
 RobotomyRequestForm::RobotomyRequestForm():
 	AForm(RFDefaultName, RFGradeSign, RFGradeExec),

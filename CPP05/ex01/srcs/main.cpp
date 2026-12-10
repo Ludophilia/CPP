@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/04 20:19:00 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:00:45 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void	testvalidFormSignature()
 	try
 	{
 		Form		laissezPasserA38("A38", 5, 10);
-		Bureaucrat	president("MacronZX", 1); // Not even his final form
+		Bureaucrat	president("Macron Omega", 1); // Not even his final form
 
 		president.signForm(laissezPasserA38);
 		cout << laissezPasserA38 << endl;

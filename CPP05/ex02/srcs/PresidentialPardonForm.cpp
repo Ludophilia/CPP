@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:43:32 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/10 21:43:19 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:27:32 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,6 @@ PresidentialPardonForm	&PresidentialPardonForm::operator=(
 
 void	PresidentialPardonForm::_executeFormAction() const
 {
-	cout << _target << " has been pardoned by Zaphod Beeblebrox." << endl;
+	cout << "😇 " << _target << " has been pardoned by Zaphod Beeblebrox." 
+	<< endl;
 }
