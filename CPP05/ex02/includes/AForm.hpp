@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/10 23:30:41 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:22:12 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <exception>
 # include <iostream>
 
-# include "../includes/Bureaucrat.hpp"
+# include "Bureaucrat.hpp"
 
 using std::string;
 using std::exception;

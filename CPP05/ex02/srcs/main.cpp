@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 20:44:31 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/11 00:27:57 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:29:45 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 void	testShrubberyFormLifecycle()
 {
-	ShrubberyCreationForm		shrubberyForm("garden");
+	ShrubberyCreationForm		shrubberyForm("Garden");
 	Bureaucrat					chiefGardener("Chief Gardener", 127);
 	Bureaucrat					gardener("Gardener", 146);
 
@@ -43,8 +43,8 @@ void	testRobotomyFormLifecycle()
 
 void	testPresidentialPardonFormLifecycle()
 {
-	PresidentialPardonForm		pardonForm("target"); // I don't know sh*t about the
-	Bureaucrat					minister("minister", 6); // hitchhiker's guide to the galaxy...
+	PresidentialPardonForm		pardonForm("Target"); // I don't know sh*t about the
+	Bureaucrat					minister("Minister", 6); // hitchhiker's guide to the galaxy...
 	Bureaucrat					president("Zaphod Beeblebrox", 1);
 
 	minister.executeForm(pardonForm);
