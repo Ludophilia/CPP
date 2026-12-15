@@ -6,52 +6,77 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 22:57:09 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/14 19:45:24 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/15 22:09:49 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
 
+// string		Intern::_FormNames[Intern::_MaxForms] =
+// 				{"shrubbery creation", 
+// 				"robotomy request",
+// 				"presidential pardon"};
+// AForm		*(Intern::*formFactoryMethods[3])(const string &) = 
+// 			{&_makeShrubberyCreationForm,
+// 			&_makeRobotomyRequestForm,
+// 			&_makePresidentialPardonForm};
+
+Intern::Intern() {}
+
+Intern::~Intern() {}
+
 AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
 {
-	// It takes two strings. 
-	// == The first one is the name of a form and 
-	// == the second one is the target of the form.
+	AForm		*(Intern::*formFactoryMethods[3])(const string &) = 
+				{&Intern::_makeShrubberyCreationForm,
+				&Intern::_makeRobotomyRequestForm,
+				&Intern::_makePresidentialPardonForm};
+	string		formNames[3] =
+				{"shrubbery creation", 
+				"robotomy request",
+				"presidential pardon"};
+	AForm		*form;
+	int			i;
 
-	// =======================================================================
+	i = -1;
+	for (int j = 0; j < 3; j++)
+	{
+		if (nameForm == formNames[j])
+		{
+			i = j;
+			break ;
+		}
+	}
 
-	// It return a pointer to a Form object 
-	// == whose name is the one passed as parameter
-	// == whose target will be initialized to the second parameter
+	if (i == -1)
+	{
+		cerr << "Intern failed to create " << nameForm << endl; // ???
+		return (NULL);
+	}
 
-	// =======================================================================
-	// =======================================================================
+	if ((form = (this->*formFactoryMethods[i])(targetForm)))
+	{
+		cout << "Intern creates " << nameForm << endl;
+		return (form);
+	}
+	else
+		cerr << "Intern failed to create " << nameForm << endl; // ???
 
-	// It will print something like:
-	// Intern creates <form> (<form> as form name I suppose)
-
-	// If the form name passed as parameter doesn’t exist,
-	// print an explicit error message.
-
-	// =======================================================================
-	// =======================================================================
-
-	/* 
-	
-	HOW?
-	
-	index. 
-	= function that RETURNS the index from a nameForm
-	== iterates on a list until you get nameForm == list[i]
-	=== list of what? formNames string. That's the only thing we do from 
-	a string.
-	if it finds nothing... Well. We'll see.
-
-	what do we do with that index?
-	
-	Create an array of 
-	
-	
-	
-	*/
+	return (NULL);
 }
+
+AForm	*Intern::_makeShrubberyCreationForm(const string &targetForm)
+{
+	return (new (nothrow) ShrubberyCreationForm(targetForm));
+}
+
+AForm	*Intern::_makePresidentialPardonForm(const string &targetForm)
+{
+	return (new (nothrow) PresidentialPardonForm(targetForm));
+}
+
+AForm	*Intern::_makeRobotomyRequestForm(const string &targetForm)
+{
+	return (new (nothrow) RobotomyRequestForm(targetForm));
+}
+

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:47:19 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/11 22:25:03 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:58:09 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,13 @@
 
 # include <string>
 # include <iostream>
+# include <new>
 
 # include "AForm.hpp"
 
 using std::cout;
 using std::endl;
+using std::nothrow;
 
 class PresidentialPardonForm: public AForm
 {
@@ -36,6 +38,8 @@ class PresidentialPardonForm: public AForm
 
 	PresidentialPardonForm	&operator=(const PresidentialPardonForm &rhs);
 
+	// virtual AForm			*makeNewForm(const string &target); // ???
+	 
 	private:
 
 	string	_target;

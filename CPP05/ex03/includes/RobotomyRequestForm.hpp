@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/10 22:23:09 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:57:09 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <iostream>
 # include <cstdlib>
 # include <ctime>
+# include <new>
 
 # include "AForm.hpp"
 
@@ -26,6 +27,7 @@ using std::endl;
 using std::time;
 using std::srand;
 using std::rand;
+using std::nothrow;
 
 class RobotomyRequestForm: public AForm
 {
@@ -39,7 +41,9 @@ class RobotomyRequestForm: public AForm
 	RobotomyRequestForm(const RobotomyRequestForm &src);
 	~RobotomyRequestForm();
 
-	RobotomyRequestForm	&operator=(const RobotomyRequestForm &rhs);
+	RobotomyRequestForm		&operator=(const RobotomyRequestForm &rhs);
+
+	// virtual AForm			*makeNewForm(const string &target); // ???
 
 	private:
 

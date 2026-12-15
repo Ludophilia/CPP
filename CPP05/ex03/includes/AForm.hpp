@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:39:46 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/14 20:10:42 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:59:53 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ class AForm
 	
 	protected:
 
+	// virtual AForm		*makeNewForm(const string &target) = 0; // ???
 	virtual void		_executeFormAction() const = 0;
 
 	private:
