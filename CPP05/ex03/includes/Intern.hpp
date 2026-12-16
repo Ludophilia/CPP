@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 22:56:42 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/15 22:15:13 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:23:26 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@
 #include "../includes/ShrubberyCreationForm.hpp" // ???
 
 using	std::string;
-using	std::nothrow;
 using	std::cerr;
 using	std::cout;
 using	std::endl;
+using	std::nothrow;
 
 class Intern // Are they Bureaucrats? No grade, no name...
 {
@@ -47,9 +47,9 @@ class Intern // Are they Bureaucrats? No grade, no name...
 	// static string		_FormNames[_MaxForms];
 	// static AForm		*(Intern::*_FormFactoryMethods[_MaxForms])(const string &);
 
-	AForm			*_makePresidentialPardonForm(const string &targetForm); // ??
-	AForm			*_makeRobotomyRequestForm(const string &targetForm); // ??
-	AForm			*_makeShrubberyCreationForm(const string &targetForm); // ???
+	AForm	*_makePresidentialPardonForm(const string &targetForm);
+	AForm	*_makeRobotomyRequestForm(const string &targetForm);
+	AForm	*_makeShrubberyCreationForm(const string &targetForm);
 
 };
 

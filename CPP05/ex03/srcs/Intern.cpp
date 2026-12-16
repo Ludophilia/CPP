@@ -6,20 +6,11 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 22:57:09 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/16 21:08:40 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:26:02 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
-
-// string		Intern::_FormNames[Intern::_MaxForms] =
-// 				{"shrubbery creation", 
-// 				"robotomy request",
-// 				"presidential pardon"};
-// AForm		*(Intern::*formFactoryMethods[3])(const string &) = 
-// 			{&_makeShrubberyCreationForm,
-// 			&_makeRobotomyRequestForm,
-// 			&_makePresidentialPardonForm};
 
 Intern::Intern() {}
 
@@ -27,6 +18,9 @@ Intern::~Intern() {}
 
 AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
 {
+	// In a separate function... 
+	// == Give it a nameForm, get a function pointer back...
+
 	AForm		*(Intern::*formFactoryMethods[3])(const string &) = {
 					&Intern::_makeShrubberyCreationForm,
 					&Intern::_makeRobotomyRequestForm,
@@ -35,9 +29,10 @@ AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
 					"shrubbery creation",
 					"robotomy request",
 					"presidential pardon"};
-	AForm		*form;
-	int			i;
 
+	int		i;
+
+	// No if / else every possible nameForm
 	i = -1;
 	for (int j = 0; j < 3; j++)
 	{
@@ -48,18 +43,19 @@ AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
 		}
 	}
 
-	if (i == -1)
-	{
-		cerr << "Intern failed to create " << nameForm << endl; // ???
-		return (NULL);
-	}
+	///////////////////////////////////////////////////
+	// Keep it in here...
+	
+	AForm		*form;
+	// the function pointer as a var declaration...
 
+	// if there's function pointer and form = getWithFunctionPointer
 	if ((form = (this->*formFactoryMethods[i])(targetForm)))
 	{
 		cout << "Intern creates " << nameForm << endl;
 		return (form);
 	}
-	else
+	else // If function pointer NULL or form = NULL...
 		cerr << "Intern failed to create " << nameForm << endl; // ???
 
 	return (NULL);
