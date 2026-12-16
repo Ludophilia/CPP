@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 22:57:09 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/15 22:09:49 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:08:40 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,14 @@ Intern::~Intern() {}
 
 AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
 {
-	AForm		*(Intern::*formFactoryMethods[3])(const string &) = 
-				{&Intern::_makeShrubberyCreationForm,
-				&Intern::_makeRobotomyRequestForm,
-				&Intern::_makePresidentialPardonForm};
-	string		formNames[3] =
-				{"shrubbery creation", 
-				"robotomy request",
-				"presidential pardon"};
+	AForm		*(Intern::*formFactoryMethods[3])(const string &) = {
+					&Intern::_makeShrubberyCreationForm,
+					&Intern::_makeRobotomyRequestForm,
+					&Intern::_makePresidentialPardonForm};
+	string		formNames[3] = {
+					"shrubbery creation",
+					"robotomy request",
+					"presidential pardon"};
 	AForm		*form;
 	int			i;
 
