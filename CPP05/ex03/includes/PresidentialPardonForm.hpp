@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:47:19 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/15 21:58:09 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:16:28 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,6 @@ class PresidentialPardonForm: public AForm
 	~PresidentialPardonForm();
 
 	PresidentialPardonForm	&operator=(const PresidentialPardonForm &rhs);
-
-	// virtual AForm			*makeNewForm(const string &target); // ???
 	 
 	private:
 

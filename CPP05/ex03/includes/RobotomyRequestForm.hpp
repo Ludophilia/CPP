@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:24:23 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/15 21:57:09 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:06:21 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,6 @@ class RobotomyRequestForm: public AForm
 	~RobotomyRequestForm();
 
 	RobotomyRequestForm		&operator=(const RobotomyRequestForm &rhs);
-
-	// virtual AForm			*makeNewForm(const string &target); // ???
 
 	private:
 

@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:49:30 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/15 21:57:14 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:06:30 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,6 @@ class ShrubberyCreationForm: public AForm
 	~ShrubberyCreationForm();
 
 	ShrubberyCreationForm	&operator=(const ShrubberyCreationForm &rhs);
-
-	// virtual AForm			*makeNewForm(const string &target); // ???
 
 	private:
 

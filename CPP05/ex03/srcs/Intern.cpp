@@ -6,7 +6,7 @@
 /*   By: jegerman <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 22:57:09 by jegerman          #+#    #+#             */
-/*   Updated: 2026/12/16 23:26:02 by jegerman         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:45:40 by jegerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,48 +16,50 @@ Intern::Intern() {}
 
 Intern::~Intern() {}
 
-AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
+Intern::Intern(const Intern &src) { (void)src; }
+
+Intern	&Intern::operator=(const Intern &rhs) { return ((void)rhs, *this); }
+
+// HOLY JESUS 😱! Already been there in 01x05 but... still a shocker.
+// AForm	*(Intern::*Intern::_getFormFactoryMethod(const string &nameForm))(const string &)
+// == Intern::_getFormFactoryMethod(const string &nameForm): the function definition  
+//    within the Intern:: scope.
+// == AForm	*(Intern::*...)(const string &): the function pointer syntax.
+//    Intern::* means that * is a pointer to a member function of Intern.
+Intern::FactoryMethod	Intern::_getFormFactoryMethod(const string &nameForm)
 {
-	// In a separate function... 
-	// == Give it a nameForm, get a function pointer back...
+	AForm	*(Intern::*formFactoryMethods[FactoryMethodsNb])(const string &) = {
+				&Intern::_makeShrubberyCreationForm,
+				&Intern::_makeRobotomyRequestForm,
+				&Intern::_makePresidentialPardonForm
+			};
+	string	formNames[FactoryMethodsNb] = {
+				"shrubbery creation",
+				"robotomy request",
+				"presidential pardon"
+			};
 
-	AForm		*(Intern::*formFactoryMethods[3])(const string &) = {
-					&Intern::_makeShrubberyCreationForm,
-					&Intern::_makeRobotomyRequestForm,
-					&Intern::_makePresidentialPardonForm};
-	string		formNames[3] = {
-					"shrubbery creation",
-					"robotomy request",
-					"presidential pardon"};
-
-	int		i;
-
-	// No if / else every possible nameForm
-	i = -1;
-	for (int j = 0; j < 3; j++)
+	for (int i = 0; i < FactoryMethodsNb; i++)
 	{
-		if (nameForm == formNames[j])
-		{
-			i = j;
-			break ;
-		}
+		if (nameForm == formNames[i])
+			return (formFactoryMethods[i]);
 	}
+	return (NULL);
+}
 
-	///////////////////////////////////////////////////
-	// Keep it in here...
-	
+AForm	*Intern::makeForm(const string &nameForm, const string &targetForm)
+{	
 	AForm		*form;
-	// the function pointer as a var declaration...
+	AForm		*(Intern::*formFactoryMethod)(const string &);
 
-	// if there's function pointer and form = getWithFunctionPointer
-	if ((form = (this->*formFactoryMethods[i])(targetForm)))
+	if ((formFactoryMethod = _getFormFactoryMethod(nameForm))
+		&& (form = (this->*formFactoryMethod)(targetForm)))
 	{
-		cout << "Intern creates " << nameForm << endl;
+		cout << "✅ Intern creates " << nameForm << endl;
 		return (form);
 	}
-	else // If function pointer NULL or form = NULL...
-		cerr << "Intern failed to create " << nameForm << endl; // ???
-
+	else
+		cerr << "❌ Intern failed to create " << nameForm << endl;
 	return (NULL);
 }
 
@@ -75,4 +77,3 @@ AForm	*Intern::_makeRobotomyRequestForm(const string &targetForm)
 {
 	return (new (nothrow) RobotomyRequestForm(targetForm));
 }
-
